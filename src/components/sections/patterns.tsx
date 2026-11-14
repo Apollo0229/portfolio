@@ -4,6 +4,7 @@ import { getProject, patterns } from "@/data/projects";
 import { Reveal } from "../effects/reveal";
 import { SpotlightCard } from "../effects/spotlight-card";
 import { trackColor } from "../ui";
+import { FORWARD } from "../page-transition";
 
 const icons: Record<string, LucideIcon> = {
   events: Radio,
@@ -39,7 +40,7 @@ export function Patterns() {
                     return (
                       <li key={slug}>
                         <Link
-                          href={`/projects/${slug}/`}
+                          href={`/projects/${slug}/`} transitionTypes={FORWARD}
                           className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-1 text-xs font-semibold text-ink-soft transition hover:border-ink hover:text-ink"
                         >
                           <span className="size-1.5 rounded-full" style={{ background: trackColor[project.track] }} />

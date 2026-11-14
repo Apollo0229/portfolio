@@ -7,6 +7,8 @@ import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { trackLabels, type Project, type Track } from "@/data/projects";
 import { SpotlightCard } from "../effects/spotlight-card";
 import { Chip, CompanyMark, TrackBadge, trackColor } from "../ui";
+import { FORWARD, shared } from "../page-transition";
+import { rememberCase, useLastCase } from "../case-memory";
 
 const filters: ("all" | Track)[] = ["all", "ai", "backend", "frontend", "fullstack"];
 
@@ -40,7 +42,8 @@ export function Work({ projects }: { projects: Project[] }) {
       </div>
 
       <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+        {/* No entrance on first load: a card returning from its case study must be visible to morph into. */}
+        <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((p, i) => {
             const featured = i === 0 && filter === "all";
             return (
@@ -64,10 +67,14 @@ export function Work({ projects }: { projects: Project[] }) {
 }
 
 function ProjectCard({ project: p, featured }: { project: Project; featured: boolean }) {
+  // Only the card being opened, or the one just returned to, takes part in the morph.
+  const morphs = useLastCase() === p.slug;
   return (
     <SpotlightCard color={trackColor[p.track]} tilt={featured ? 2 : 4} className="h-full rounded-3xl">
       <Link
         href={`/projects/${p.slug}/`}
+        transitionTypes={FORWARD}
+        onClick={() => rememberCase(p.slug)}
         className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white/90 p-6 shadow-sm transition-shadow hover:shadow-[0_24px_60px_-24px_rgba(15,23,42,0.35)] sm:p-7"
       >
         <div
@@ -76,7 +83,7 @@ function ProjectCard({ project: p, featured }: { project: Project; featured: boo
           style={{ background: `linear-gradient(90deg, ${trackColor[p.track]}, transparent)` }}
         />
         <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2" style={morphs ? shared("meta", p.slug) : undefined}>
             <TrackBadge track={p.track} />
             <CompanyMark company={p.company} />
           </div>
@@ -93,6 +100,7 @@ function ProjectCard({ project: p, featured }: { project: Project; featured: boo
             </p>
             <h3
               className={`mt-2 font-display font-bold tracking-tight text-balance ${featured ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"}`}
+              style={morphs ? shared("title", p.slug) : undefined}
             >
               {p.title}
             </h3>

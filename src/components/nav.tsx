@@ -25,7 +25,7 @@ export function Nav() {
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: "site-header" }}>
       <div className="mx-auto mt-3 max-w-6xl px-4">
         <nav aria-label="Primary" className="flex items-center gap-3 rounded-2xl border border-line/80 bg-white/70 px-3 py-2 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.18)] backdrop-blur-xl">
           <Link href={base} className="group flex shrink-0 items-center gap-2 pl-1">

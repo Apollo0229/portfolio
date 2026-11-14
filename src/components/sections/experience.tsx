@@ -9,6 +9,7 @@ import { projects } from "@/data/projects";
 import { CountUp } from "../effects/count-up";
 import { Reveal } from "../effects/reveal";
 import { Chip } from "../ui";
+import { FORWARD } from "../page-transition";
 
 export function ExperienceTimeline() {
   const ref = useRef<HTMLDivElement>(null);
@@ -127,6 +128,7 @@ function JobCard({ job }: { job: Experience }) {
               <li key={p.slug}>
                 <Link
                   href={`/projects/${p.slug}/`}
+                  transitionTypes={FORWARD}
                   className="group/link inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-3 py-1.5 text-sm font-semibold text-ink-soft transition hover:border-ink hover:bg-ink hover:text-white"
                 >
                   {p.short}

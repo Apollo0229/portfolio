@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageTransition } from "@/components/page-transition";
 import { RoleView } from "@/components/role-view";
 import { getRole, roles } from "@/data/roles";
 
@@ -31,5 +32,9 @@ export async function generateMetadata({ params }: PageProps<"/[role]">): Promis
 export default async function RolePage({ params }: PageProps<"/[role]">) {
   const role = getRole((await params).role);
   if (!role) notFound();
-  return <RoleView role={role} />;
+  return (
+    <PageTransition>
+      <RoleView role={role} />
+    </PageTransition>
+  );
 }
