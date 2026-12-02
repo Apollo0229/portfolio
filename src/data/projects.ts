@@ -1,10 +1,11 @@
-export type Track = "ai" | "backend" | "frontend" | "fullstack";
+export type Track = "ai" | "backend" | "frontend" | "fullstack" | "fullstack-ai";
 
 export const trackLabels: Record<Track, string> = {
   ai: "AI Engineering",
   backend: "Backend",
   frontend: "Frontend",
   fullstack: "Full Stack",
+  "fullstack-ai": "Full-Stack AI",
 };
 
 export type Company = "Zapier" | "Regions Bank" | "Shipt" | "Daxko";
@@ -168,6 +169,41 @@ export const projects: Project[] = [
       caption: "Public screenshot of Zapier Agents. The orchestration backend described here isn't visible in it. Screenshot: Zapier.",
     },
   },
+  {
+    slug: "agentic-workflow-orchestration",
+    company: "Zapier",
+    track: "fullstack-ai",
+    period: "May 2024 – Present",
+    title: "Agentic Workflow Orchestration & Autonomous Action Engine",
+    short: "Agentic Workflow Engine",
+    tagline: "Plain-English business logic that triggers verified actions across thousands of apps.",
+    focus:
+      "Replace rigid if-this-then-that setup with AI reasoning on top of deterministic automation, so non-technical operators can describe a process and have it run across their apps on live data.",
+    architecture:
+      "An event-driven full-stack platform. A conversational workspace and a live agent-behavior canvas sit inside the automation editor (React, Next.js, TypeScript). When a prompt, webhook or knowledge source arrives, the Python and Node.js backend runs multi-step LLM agents with RAG and schema-aware tool definitions, mapping unstructured payloads onto thousands of third-party API schemas behind deterministic fallbacks and human approval gates.",
+    challenge:
+      "Letting LLMs perform write actions on external SaaS APIs risked malformed JSON payloads, duplicate actions and high token latency.",
+    approach:
+      "Schema-constrained tool decoding, idempotency keys with granular approval gates, and semantic tool embeddings cached in Redis for sub-second intent routing.",
+    outcome:
+      "Complex multi-step workflow setup became up to 75% faster, with 99.9%+ execution reliability and sub-400 ms tool routing across asynchronous webhook pipelines, for 2.2M+ businesses and 7,000+ integrated apps.",
+    metrics: [
+      { value: "−75%", label: "multi-step workflow setup time (up to)" },
+      { value: "99.9%+", label: "execution reliability" },
+      { value: "<400ms", label: "semantic tool routing" },
+    ],
+    stack: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Python", "Node.js", "OpenAI / Anthropic APIs", "RAG", "PostgreSQL", "Redis", "Kafka", "AWS"],
+    flow: ["Prompt or webhook", "Next.js workspace", "LLM agent + RAG", "Schema-constrained tools", "Approval gate", "SaaS actions"],
+    loop: { from: 4, to: 2, label: "rejected or invalid actions go back to the agent" },
+    image: {
+      src: "/projects/agentic-workflow-orchestration.webp",
+      width: 1600,
+      height: 900,
+      alt: "Concept mockup of an agentic workflow editor: an AI assistant chat beside a workflow with an AI agent step, an approval step and follow-up actions",
+      caption:
+        "Illustration only: a concept mockup with sample data showing the kind of interface this work powered. It is not a screenshot of Zapier's product.",
+    },
+  },
 
   // ── Regions Bank ────────────────────────────────────────────────────────
   {
@@ -296,6 +332,40 @@ export const projects: Project[] = [
         "Illustration only: a generic fraud-analytics dashboard built on sample data. It is not a Regions system; Regions' internal fraud tools aren't public.",
     },
   },
+  {
+    slug: "banker-risk-intelligence",
+    company: "Regions Bank",
+    track: "fullstack-ai",
+    period: "Jul 2021 – Apr 2024",
+    title: "Banker Intelligence, Fraud Anomaly Detection & Core Modernization Platform",
+    short: "Banker Risk Intelligence",
+    tagline: "Explainable risk and fraud insights, streamed into commercial bankers' workspaces in real time.",
+    focus:
+      "Cut bankers' manual client research and false-positive fraud alerts by turning fragmented core banking data into explainable, real-time insight.",
+    architecture:
+      "A secure, microservices-backed web application (React, TypeScript, Angular) that shows unified client cash-flow views, next-best-action recommendations and risk alerts. Python and Java (Spring Boot) services ingest streaming transactions and account history, run supervised models for AML linkage detection, behavioral fraud scoring and attrition prediction, and pass every output through an enterprise AI governance and audit layer before it reaches the browser.",
+    challenge:
+      "Connecting ML models to legacy mainframe records risked lineage gaps, high false-alert rates and regulatory compliance problems.",
+    approach:
+      "Real-time event-streaming adapters with strict data-catalog lineage, bias and explainability audits enforced at the API gateway, and prioritized anomaly queues streamed to the front end.",
+    outcome:
+      "Banker client-prep and dispute-resolution workflows became 45% faster and false-positive anomaly alerts fell 32%, with full regulatory audit lineage, at a $155B+ asset bank serving 4.8M+ customers.",
+    metrics: [
+      { value: "−45%", label: "client-prep and dispute-resolution time" },
+      { value: "−32%", label: "false-positive anomaly alerts" },
+      { value: "100%", label: "regulatory audit lineage coverage" },
+    ],
+    stack: ["React", "TypeScript", "Angular", "Python", "Java", "Spring Boot", "scikit-learn", "XGBoost", "GraphQL", "Snowflake", "Apache Kafka", "AWS"],
+    flow: ["Core + mainframe events", "Kafka adapters", "Fraud / AML / attrition models", "Governance + audit layer", "Banker dashboards"],
+    image: {
+      src: "/projects/banker-risk-intelligence.webp",
+      width: 1600,
+      height: 900,
+      alt: "Concept mockup of a commercial banking risk dashboard with cash flow, an explainable client risk score, fraud alerts and transaction monitoring",
+      caption:
+        "Illustration only: a concept mockup with sample data showing the kind of interface this work powered. It is not a Regions system; Regions' internal tools aren't public.",
+    },
+  },
 
   // ── Shipt ───────────────────────────────────────────────────────────────
   {
@@ -422,6 +492,40 @@ export const projects: Project[] = [
     flow: ["Snowflake history", "Spark features", "XGBoost estimates", "C++ batching solver", "Shopper app"],
     loop: { from: 4, to: 3, label: "live telemetry re-batches active trips" },
   },
+  {
+    slug: "fulfillment-substitution-platform",
+    company: "Shipt",
+    track: "fullstack-ai",
+    period: "Jan 2020 – Jun 2021",
+    title: "Real-Time Marketplace Logistics, Demand Forecasting & Item Substitution Engine",
+    short: "Fulfillment & Substitutions",
+    tagline: "Forecasting, batching and smart substitutions that kept same-day delivery working through 3x demand.",
+    focus:
+      "Absorb sudden multi-fold surges in same-day delivery demand without slowing fulfillment or hurting order accuracy, matching shopper supply to regional spikes and reducing out-of-stock friction.",
+    architecture:
+      "An event-driven, multi-sided marketplace. Web and mobile clients (React, React Native, Redux, GraphQL) connect customers, shoppers and store inventory in real time. Python and Go services process live orders, store inventory signals and shopper location, and ML pipelines power delivery-window capacity forecasting, batch routing and NLP-based product substitutions when items run out mid-shop.",
+    challenge:
+      "Volatile inventory feeds and record order surges caused frequent out-of-stock disruptions and delivery-slot bottlenecks.",
+    approach:
+      "Gradient-boosted and semantic-embedding models trained on basket co-occurrence history, pre-ranked replacements cached in low-latency stores, and live inventory-confidence scores streamed to shopper and customer apps.",
+    outcome:
+      "Substitution acceptance rose 28% and delivery-window capacity use rose 22% during 3x peak demand, across 300,000+ shoppers, 130+ retail partners and 5,000+ cities.",
+    metrics: [
+      { value: "+28%", label: "substitution acceptance" },
+      { value: "+22%", label: "delivery-window capacity use" },
+      { value: "3x", label: "peak order volume absorbed" },
+    ],
+    stack: ["React", "TypeScript", "React Native", "Redux", "GraphQL", "Python", "Go", "PyTorch", "LightGBM", "FastAPI", "PostgreSQL", "Snowflake", "Kafka", "Kubernetes (EKS)", "Comet ML"],
+    flow: ["Orders + inventory", "Kafka streams", "Forecast + substitution models", "Cached rankings", "Shopper + customer apps"],
+    image: {
+      src: "/projects/fulfillment-substitution-platform.webp",
+      width: 1600,
+      height: 900,
+      alt: "Concept mockup of a same-day delivery operations dashboard with a live delivery map, fulfillment status, inventory confidence, smart substitutions and a demand forecast",
+      caption:
+        "Illustration only: a concept mockup with sample data showing the kind of interface this work powered. It is not a screenshot of Shipt's product.",
+    },
+  },
 
   // ── Daxko ───────────────────────────────────────────────────────────────
   {
@@ -520,6 +624,39 @@ export const projects: Project[] = [
     stack: ["Python", "scikit-learn", "XGBoost", "Random Forest", "Pandas", "Amazon Redshift", "AWS SageMaker", "Apache Airflow"],
     flow: ["Redshift history", "Airflow weekly job", "Feature engineering", "RF + XGBoost on SageMaker", "Retention dashboards"],
   },
+  {
+    slug: "member-retention-platform",
+    company: "Daxko",
+    track: "fullstack-ai",
+    period: "May – Dec 2019",
+    title: "Member Engagement Intelligence & Predictive Retention Platform",
+    short: "Predictive Retention",
+    tagline: "Churn scores and automated outreach in place of manual spreadsheet reporting.",
+    focus:
+      "Help YMCAs, community centers and health clubs spot at-risk members before they cancel, replacing manual spreadsheet reports with automated, data-driven retention work.",
+    architecture:
+      "A multi-tenant SaaS web app (React, D3.js) shows check-in trends, class attendance and member health scores in staff dashboards. Python and C#/.NET services gather multi-site renewals, payments and registrations into a central analytics store, where classification models score disengagement risk and trigger outreach, class reminders and donor campaigns.",
+    challenge:
+      "Inconsistent check-in, billing and registration schemas across thousands of locations made reports slow and churn signals noisy.",
+    approach:
+      "Standardized per-tenant ETL pipelines, rolling attendance-behavior features, and pre-aggregated cohort dashboards with automated staff alerts.",
+    outcome:
+      "Manual retention reporting time fell 60% and 90-day membership retention rose 14% across pilot facilities, on a platform serving 10,000+ facilities and 20M+ members.",
+    metrics: [
+      { value: "−60%", label: "manual retention reporting time" },
+      { value: "+14%", label: "90-day retention at pilot facilities" },
+    ],
+    stack: ["React", "JavaScript", "D3.js", "Python", "C#", ".NET", "scikit-learn", "SQL Server", "PostgreSQL", "AWS"],
+    flow: ["Check-ins + billing", "Tenant ETL", "Churn models", "Cohort dashboards", "Automated outreach"],
+    image: {
+      src: "/projects/member-retention-platform.webp",
+      width: 1600,
+      height: 900,
+      alt: "Concept mockup of a membership dashboard with check-in attendance, retention cohorts, member engagement risk and outreach campaigns",
+      caption:
+        "Illustration only: a concept mockup with sample data showing the kind of interface this work powered. It is not a screenshot of Daxko's product.",
+    },
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
@@ -539,7 +676,7 @@ export const patterns: Pattern[] = [
     id: "events",
     title: "Event-driven integration",
     body: "Kafka, change data capture and async workers absorb bursts and keep request handling separate from downstream work.",
-    projects: ["reliable-event-routing", "enterprise-api-layer", "delivery-window-engine", "member-ledger-sync"],
+    projects: ["reliable-event-routing", "enterprise-api-layer", "delivery-window-engine", "member-ledger-sync", "fulfillment-substitution-platform"],
   },
   {
     id: "outbox",
@@ -563,7 +700,7 @@ export const patterns: Pattern[] = [
     id: "ai",
     title: "Models are checked, not trusted",
     body: "Generated plans and model scores pass schema checks, confidence floors and explanations before they act or reach a person.",
-    projects: ["autonomous-agent-orchestration", "copilot-workflow-builder", "fraud-decision-support"],
+    projects: ["agentic-workflow-orchestration", "autonomous-agent-orchestration", "banker-risk-intelligence", "copilot-workflow-builder", "fraud-decision-support"],
   },
   {
     id: "resilience",

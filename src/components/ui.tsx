@@ -7,6 +7,7 @@ export const trackColor: Record<Track, string> = {
   backend: "var(--color-track-backend)",
   frontend: "var(--color-track-frontend)",
   fullstack: "var(--color-track-fullstack)",
+  "fullstack-ai": "var(--color-track-fullstack-ai)",
 };
 
 export const companyColor: Record<Company, string> = {
