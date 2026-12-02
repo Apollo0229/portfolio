@@ -10,6 +10,7 @@ const accent: Record<Track, string> = {
   backend: "#059669",
   frontend: "#0284c7",
   fullstack: "#ea580c",
+  "fullstack-ai": "#db2777",
 };
 
 export function generateStaticParams() {

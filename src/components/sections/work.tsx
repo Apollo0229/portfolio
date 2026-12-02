@@ -10,7 +10,7 @@ import { Chip, CompanyMark, TrackBadge, trackColor } from "../ui";
 import { FORWARD, shared } from "../page-transition";
 import { rememberCase, useLastCase } from "../case-memory";
 
-const filters: ("all" | Track)[] = ["all", "ai", "backend", "frontend", "fullstack"];
+const filters: ("all" | Track)[] = ["all", "fullstack-ai", "ai", "backend", "frontend", "fullstack"];
 
 export function Work({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<"all" | Track>("all");

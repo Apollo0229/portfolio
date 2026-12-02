@@ -3,7 +3,7 @@ import type { Metric } from "./projects";
 export const profile = {
   name: "Austin Creamer",
   nickname: "Apollo",
-  title: "Senior Full-Stack Engineer",
+  title: "Senior Full-Stack & AI Software Engineer",
   location: "Birmingham, AL · Open to remote",
   email: "apollo000229@gmail.com",
   github: "https://github.com/Apollo0229",
@@ -30,12 +30,12 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: "Zapier",
-    role: "Senior Software Engineer & Full-Stack",
-    period: "May 2024 – Jul 2026",
+    role: "Senior Full-Stack & AI Software Engineer",
+    period: "May 2024 – Present",
     location: "Remote, US",
     domain: "AI · Workflow automation SaaS",
     accent: "#ff4f00",
-    summary: "Full-stack and AI work on the automation platform behind 8,000+ app integrations.",
+    summary: "Full-stack and AI work on the automation platform behind 7,000+ app integrations.",
     metrics: [
       { value: "99.999%", label: "webhook tracking reliability" },
       { value: "−50%", label: "integration setup time" },
@@ -50,7 +50,7 @@ export const experience: Experience[] = [
   },
   {
     company: "Regions Bank",
-    role: "Senior Full-Stack Engineer",
+    role: "Senior Full-Stack Software Engineer",
     period: "Jul 2021 – Apr 2024",
     location: "Birmingham, AL",
     domain: "Fintech · Digital banking",
@@ -70,7 +70,7 @@ export const experience: Experience[] = [
   },
   {
     company: "Shipt",
-    role: "Full-Stack Engineer",
+    role: "Full-Stack Software Engineer",
     period: "Jan 2020 – Jun 2021",
     location: "Birmingham, AL",
     domain: "E-commerce · Same-day delivery",
@@ -90,7 +90,7 @@ export const experience: Experience[] = [
   },
   {
     company: "Daxko",
-    role: "Software Engineer",
+    role: "Full-Stack Software Engineer",
     period: "May 2019 – Dec 2019",
     location: "Birmingham, AL",
     domain: "Enterprise SaaS · Membership software",

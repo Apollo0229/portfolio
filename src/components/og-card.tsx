@@ -51,7 +51,7 @@ export async function ogCard({ eyebrow, title, subtitle, accent }: { eyebrow: st
           <div style={{ display: "flex", fontSize: 30, color: "#5d6380", lineHeight: 1.35 }}>{subtitle}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 24, color: "#2a2f45" }}>
-          <div style={{ display: "flex", fontWeight: 800 }}>Austin Creamer · Senior Full-Stack Engineer</div>
+          <div style={{ display: "flex", fontWeight: 800 }}>Austin Creamer · Senior Full-Stack & AI Software Engineer</div>
           <div style={{ display: "flex", width: 220, height: 10, borderRadius: 5, background: "linear-gradient(90deg, #4f46e5, #7c3aed, #db2777)" }} />
         </div>
       </div>
