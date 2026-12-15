@@ -1,4 +1,20 @@
-import { CircleCheckBig, Database, Flame, type LucideIcon, RotateCcw, Search, Send, ShieldCheck, Sparkles, Timer, Zap } from "lucide-react";
+import {
+  ArrowDownUp,
+  CircleCheckBig,
+  Database,
+  Flame,
+  type LucideIcon,
+  RotateCcw,
+  Search,
+  Send,
+  ShieldCheck,
+  Sigma,
+  Sparkles,
+  Table,
+  Timer,
+  Users,
+  Zap,
+} from "lucide-react";
 import type { RoleKey } from "./roles";
 
 export type TraceStep = {
@@ -26,6 +42,32 @@ export type OpenSourceProject = {
 };
 
 export const openSource: OpenSourceProject[] = [
+  {
+    name: "Tessera",
+    tagline: "A million rows. Edited together. Still 60 FPS.",
+    description:
+      "A data grid you edit like a spreadsheet, at a million rows. Only the rows on screen exist in the DOM, sorting and formulas run in Web Workers, and several people edit the same sheet live through a Yjs CRDT, with offline edits that merge and an undo that only undoes your own changes.",
+    demo: { url: "https://apollo0229.github.io/tessera/", label: "Open it in two tabs" },
+    badge: "Open source · live demo",
+    source: "https://github.com/Apollo0229/tessera",
+    highlights: [
+      "1,000,000 rows at 60 FPS with only the visible rows in the DOM; a radix sort in a worker orders them in 40 ms",
+      "Formulas recalculate incrementally off the main thread: COUNTIF over a million rows in about 8 ms, and an edit reruns only the formulas that read it",
+      "Live cursors, offline merge and clash warnings; WAI-ARIA grid, tested with Playwright and axe on every pull request",
+    ],
+    stack: ["TypeScript", "React 19", "Vite", "Web Workers", "Yjs (CRDT)", "IndexedDB", "Tailwind CSS", "Vitest", "Playwright", "axe-core"],
+    leadFor: ["frontend"],
+    trace: {
+      title: "Two people, one sheet of a million rows",
+      steps: [
+        { icon: Table, label: "Load", detail: "1,000,000 rows generated in 82 ms", tone: "ok" },
+        { icon: ArrowDownUp, label: "Sort", detail: "Amounts sorted in a worker in 40 ms, no frame over 17 ms", tone: "ok" },
+        { icon: Sigma, label: "Formula", detail: '=COUNTIF(H:H, "Flagged") over every row in 8 ms', tone: "ok" },
+        { icon: Users, label: "Clash", detail: "Someone else saved the cell you're editing", tone: "bad" },
+        { icon: CircleCheckBig, label: "Resolve", detail: "Told before it's overwritten: Enter keeps yours, Escape theirs", tone: "ok" },
+      ],
+    },
+  },
   {
     name: "Flowsmith",
     tagline: "Plain English in. Validated workflows out.",
